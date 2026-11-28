@@ -62,10 +62,19 @@ class PruneTests(unittest.TestCase):
         git("push", "-q", "origin", "main")
         git("branch", "fresh")
 
-        merged = cleanup.fetch_merged([], "main")
+        merged = cleanup.fetch_merged([])
 
         self.assertEqual(merged.names, {"main", "fast-forwarded"})
         self.assertEqual(merged.shas, set())
+
+    def test_base_is_the_remote_default_branch(self) -> None:
+        commit("merged")
+        git("checkout", "-q", "-b", "trunk")
+        git("commit", "-q", "--allow-empty", "-m", "trunk")
+        git("push", "-q", "origin", "trunk")
+        git("--git-dir=../origin.git", "symbolic-ref", "HEAD", "refs/heads/trunk")
+
+        self.assertIn("merged", cleanup.fetch_merged([]).names)
 
     def test_local_branch_is_forced_only_when_its_tip_is_proven_merged(self) -> None:
         git("branch", "in-main")

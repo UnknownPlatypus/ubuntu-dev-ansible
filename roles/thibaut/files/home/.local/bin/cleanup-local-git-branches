@@ -97,14 +97,19 @@ def moved_since_creation(ref: Ref) -> bool:
     return bool(shas) and shas[-1] != ref.sha
 
 
-def fetch_merged(repos: list[str], default_branch: str) -> Merged:
+def fetch_merged(repos: list[str]) -> Merged:
     # In a fork, origin's default branch lags behind the upstream one.
     remotes = upstream_remotes(repos)
     info("Fetching full git history")
     to_fetch = sorted({REMOTE, *remotes})
-    run("git", "fetch", "--multiple", "--jobs=0", "--prune", "--quiet", *to_fetch)
+    # A fork and its upstream can have different default branches,
+    # so keep each `<remote>/HEAD` in sync with GitHub.
+    follow_head = [
+        arg for remote in to_fetch for arg in ("-c", f"remote.{remote}.followRemoteHEAD=always")
+    ]
+    run("git", *follow_head, "fetch", "--multiple", "--jobs=0", "--prune", "--quiet", *to_fetch)
 
-    bases = [f"{remote}/{default_branch}" for remote in remotes]
+    bases = [f"{remote}/HEAD" for remote in remotes]
     info(f"Checking for merged branches on {', '.join(bases)}")
     merged_filters = [f"--merged={base}" for base in bases]
     local = refs(LOCAL_REFS, *merged_filters)
@@ -243,7 +248,7 @@ def prune_remote_branches(merged: Merged, protected: frozenset[str]) -> None:
 def clean_repo(protected: list[str]) -> None:
     console.print("Fetching merged branches…", style="bold")
     repos, default_branch = github_repos()
-    merged = fetch_merged(repos, default_branch)
+    merged = fetch_merged(repos)
     current_branch = run("git", "branch", "--show-current").strip()
     keep = ALWAYS_PROTECTED | {*protected, default_branch, current_branch}
     prune_local_branches(merged, keep)
