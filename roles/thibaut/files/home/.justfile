@@ -16,7 +16,7 @@ update-home-serv *args:
 
 # Free disk space with each tool's own cache clean command
 gc:
-    cargo clean-all ~/workspace
+    cargo clean-all -i ~/workspace
     pre-commit gc
     uv cache prune
     npm cache verify
