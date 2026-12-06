@@ -118,7 +118,7 @@ thibaut_cargo_binstall_crates:
 thibaut_script_installs:
   - name: uv # Extremely fast Python package & project manager (Astral)
     url: https://astral.sh/uv/install.sh
-    sha256: 51781aafe6950cc659f79873e1bdca55fbb9da6e0ef650bf98093a0f0aaaf453
+    sha256: 6a1d7a83617dc91eaf8a991bc49a9995582d729805fb49eccc4706e9066c0f4d
     update_cmd: uv self update
   - name: claude # Anthropic's agentic coding tool
     url: https://claude.ai/install.sh
@@ -154,6 +154,10 @@ thibaut_script_installs:
     url: https://bun.com/install
     sha256: 04882bf41679d49d9af108657a1e5515bf04fdf2940d12c0d0b1e5d79dc53be8
     bin_dir: .bun/bin
+  # No update_cmd: `unsloth studio update` re-resolves torch and the whole venv, too heavy for every play.
+  - name: unsloth # Unsloth Studio, web UI to run and fine-tune LLMs locally
+    url: https://unsloth.ai/install.sh
+    sha256: c537eaec5252a47dbbaddfeb64b310a6c00203656031bb820b4f704fb8a4ee38
 
 thibaut_uv_tools:
   - name: all-repos # Clone all your repositories and apply sweeping changes
