@@ -193,7 +193,7 @@ Add to the appropriate list in `roles/thibaut/vars/main.yml`:
 - **deb:** Add to `thibaut_deb_packages` with a `name` and a `url` that always points to the latest `.deb`
 - **brew:** Add to `thibaut_brew_packages` with a comment describing the tool (also for Rust/cargo tools)
 - **uv:** Add to `thibaut_uv_tools` as `- name: toolname # description`
-- **official install.sh:** Add to `thibaut_script_installs` with `url`, `sha256: TODO` right below it, and `update_cmd` if the tool self-updates, then run `just pin-installers` to fill in the hash
+- **official install.sh:** Add to `thibaut_script_installs` with `url`, `sha256: TODO` right below it, `update_cmd` if the tool self-updates, and `tag: llm` if it needs a GPU, then run `just pin-installers` to fill in the hash
 
 Maintain alphabetical order within each section. Match the existing comment style.
 

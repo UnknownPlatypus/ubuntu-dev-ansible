@@ -11,6 +11,8 @@ and re-install with less effort.
 4. `ansible-galaxy role install markosamuli.linuxbrew`
 5. `ansible-playbook --ask-become-pass playbook.yml`
 
+On a machine with a GPU, add the LLM tools (Unsloth Studio, Strata) with `--tags llm`, or `--tags all,llm` for a full run.
+
 ## Debugging
 
 - Playbooks run through the [Mitogen](https://mitogen.networkgenomics.com/ansible_detailed.html) strategy by default. Prefix a run with `ANSIBLE_STRATEGY=linear` to fall back to stock Ansible

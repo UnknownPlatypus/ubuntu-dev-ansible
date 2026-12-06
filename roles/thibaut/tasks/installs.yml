@@ -40,12 +40,20 @@
     - brew
 
 - name: Bootstrap tools that ship an install.sh (uv, atuin, Claude Code, Zed)
-  ansible.builtin.include_tasks: packages/script_install.yml
+  ansible.builtin.include_tasks:
+    file: packages/script_install.yml
+    # An include's own tags don't reach the included tasks, without this `--tags script-installs` runs nothing.
+    apply:
+      tags:
+        - script-installs
+        - llm
   loop: "{{ thibaut_script_installs }}"
   loop_control:
     label: "{{ item.name }}"
+  when: item.tag is not defined or item.tag in ansible_run_tags
   tags:
     - script-installs
+    - llm
 
 # atuin installer writes a plain `eval "$(atuin init bash)"` to ~/.bashrc.
 # We need to fix it to add one with `--disable-up-arrow`

@@ -115,6 +115,7 @@ thibaut_cargo_binstall_crates:
   - cargo-clean-all # Recursively clean target/ dirs of all cargo projects under a directory
 
 # Tools distributed via an official shell installer.
+# An optional `tag` installs it only when that tag is passed, e.g. `--tags llm` on machines with a GPU.
 thibaut_script_installs:
   - name: uv # Extremely fast Python package & project manager (Astral)
     url: https://astral.sh/uv/install.sh
@@ -149,15 +150,19 @@ thibaut_script_installs:
     bin_dir: .cargo/bin
     args: -y
     update_cmd: rustup self update
-  # No update_cmd: greenday's `just security-upgrade` pins the bun version in ~/.bun.
   - name: bun # JavaScript runtime and package manager, provides `bunx`
     url: https://bun.com/install
     sha256: 04882bf41679d49d9af108657a1e5515bf04fdf2940d12c0d0b1e5d79dc53be8
     bin_dir: .bun/bin
-  # No update_cmd: `unsloth studio update` re-resolves torch and the whole venv, too heavy for every play.
   - name: unsloth # Unsloth Studio, web UI to run and fine-tune LLMs locally
     url: https://unsloth.ai/install.sh
     sha256: c537eaec5252a47dbbaddfeb64b310a6c00203656031bb820b4f704fb8a4ee38
+    tag: llm
+  - name: strata # Strata, runs big LLMs locally and serves OpenAI and Anthropic compatible APIs
+    url: https://github.com/Niko1221/Strata/releases/latest/download/install.sh
+    sha256: d67f9fb21904dad2f19909452e67b79ba7f0fc93454b9447c3a02b91fc0002e4
+    update_cmd: strata update --yes
+    tag: llm
 
 thibaut_uv_tools:
   - name: all-repos # Clone all your repositories and apply sweeping changes
