@@ -131,6 +131,9 @@ thibaut_script_installs:
   - name: herdr # Agent-aware terminal multiplexer, runs coding agents in tabs and panes
     url: https://herdr.dev/install.sh
     sha256: bf83668c944cff30b3365eee5a4fe15ff61a4b749ab0c73b98e7a203f70893dd
+  - name: herdr-app # Herdr desktop app, also installs herdr-core on first run
+    url: https://releases.herdr.dev/app/install.sh
+    sha256: b636d66cf54eb42e16e47fb2be419a9ff2ded0dc1ecc3db46fb2cc193dda92c2
   - name: depot # CLI for Depot remote container builds and CI runners
     url: https://depot.dev/install-cli.sh
     sha256: 96ccb232543ef95ce500bf4d715fbda5c896e3f55fb8a298b0218537cbb58aa1
