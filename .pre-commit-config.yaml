@@ -14,12 +14,12 @@ repos:
       - id: check-yaml
       - id: check-added-large-files
   - repo: https://github.com/ansible/ansible-lint
-    rev: 9bce2bfb8f4a984e6b13767bc0d6bf0a49492164 # frozen: v26.10.1
+    rev: b5609548ec49df35aabb89b6cb71de8f398cd195  # frozen: v26.11.1
     hooks:
       - id: ansible-lint
         # Ansible refuses to run under a non-UTF-8 locale, which git GUIs and IDEs may set
         entry: env LC_ALL=C.UTF-8 python3 -m ansiblelint -v --force-color
   - repo: https://github.com/trim21/dprint-pre-commit
-    rev: 1ecf0a59b6e0a73affcad2303fd2754a8993fddc # frozen: v0.64.3.0
+    rev: a47884ff4fc2a6340116fc35058e6b0f7c74f458  # frozen: v0.65.0.0
     hooks:
       - id: dprint
