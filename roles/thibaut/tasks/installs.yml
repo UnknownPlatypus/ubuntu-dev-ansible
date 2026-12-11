@@ -194,6 +194,40 @@
     - bash-completions
 
 # Last, so every install (bun included) has run before it.
+# The lock only lists skills the CLI installed, so hand-made skill folders are left alone.
+- name: Read tracked global agent skills
+  ansible.builtin.set_fact:
+    thibaut_tracked_skills: >-
+      {{ (lookup('ansible.builtin.file', ansible_facts['env'].HOME ~ '/.agents/.skill-lock.json', errors='ignore')
+      | default('{}', true) | from_json).skills | default({}) }}
+  tags:
+    - skills
+
+- name: Remove global agent skills no longer listed
+  ansible.builtin.command: bunx skills remove -g -y {{ thibaut_unlisted_skills | join(' ') }}
+  vars:
+    thibaut_unlisted_skills: "{{ thibaut_tracked_skills | list | difference(thibaut_agent_skills | map(attribute='skills') | flatten) }}"
+  when: thibaut_unlisted_skills | length > 0
+  tags:
+    - skills
+
+# `skills add` overwrites, so only missing skills are added and updates are left to the next task.
+# A skill tracked from another source counts as missing, so a name that moves between sources is reinstalled.
+- name: Install missing global agent skills
+  ansible.builtin.command: >-
+    bunx skills add {{ item.source }}{{ '/' ~ item.subpath if item.subpath is defined else '' }}
+    -g -y -a {{ thibaut_skill_agents | join(' ') }} -s {{ thibaut_missing_skills | join(' ') }}
+  vars:
+    thibaut_missing_skills: >-
+      {{ item.skills | difference(thibaut_tracked_skills | dict2items
+      | selectattr('value.source', 'equalto', item.source) | map(attribute='key')) }}
+  when: thibaut_missing_skills | length > 0
+  loop: "{{ thibaut_agent_skills }}"
+  loop_control:
+    label: "{{ item.source }}"
+  tags:
+    - skills
+
 - name: Update global agent skills
   ansible.builtin.command: bunx skills update -g
   register: thibaut_skills_update

@@ -205,6 +205,106 @@ thibaut_uv_tools:
   - name: ty # An extremely fast Python type checker and language server (Astral)
   - name: yt-dlp[default] # Fork of youtube-dl with additional features and fixes
 
+# Agents that need a symlink to a skill, the others read ~/.agents/skills directly.
+thibaut_skill_agents: [claude-code, antigravity, antigravity-cli]
+
+# Global agent skills, installed with `bunx skills add <source>[/<subpath>] -g -s <skills>`.
+# `source` is the name the skills lock records. Skills the CLI tracks but that are missing here get removed.
+thibaut_agent_skills:
+  - source: git@github.com:UnknownPlatypus/my-skills.git
+    skills: [oss-review, sync-django-types, sync-ty, test-on-greenday]
+  - source: cursor/plugins
+    subpath: pstack
+    skills:
+      - architect
+      - arena
+      - automate-me
+      - benchmark-checklist
+      - blast-radius
+      - bro
+      - correct
+      - create-formal-verification-skill
+      - create-verification-skill
+      - figure-it-out
+      - how
+      - in-your-own-words
+      - interrogate
+      - ketchup
+      - ketchup-video
+      - maintain-formal-verification-skill
+      - maintain-verification-skill
+      - make-bot-ui
+      - no-comments
+      - no-prose
+      - poteto-help
+      - poteto-mode
+      - principle-attack-the-premise
+      - principle-boundary-discipline
+      - principle-build-the-lever
+      - principle-encode-lessons-in-structure
+      - principle-exhaust-the-design-space
+      - principle-experience-first
+      - principle-explain-the-number
+      - principle-fix-root-causes
+      - principle-foundational-thinking
+      - principle-guard-the-context-window
+      - principle-laziness-protocol
+      - principle-make-operations-idempotent
+      - principle-migrate-callers-then-delete-legacy-apis
+      - principle-minimize-reader-load
+      - principle-model-the-domain
+      - principle-never-block-on-the-human
+      - principle-outcome-oriented-execution
+      - principle-prove-it-works
+      - principle-redesign-from-first-principles
+      - principle-separate-before-serializing-shared-state
+      - principle-sequence-verifiable-units
+      - principle-subtract-before-you-add
+      - principle-test-behavior-not-implementation
+      - principle-type-system-discipline
+      - recall
+      - reflect
+      - reframe
+      - setup-pstack
+      - sharpen
+      - show-me-your-work
+      - statechart
+      - swarm
+      - tdd
+      - teach
+      - technical-writing
+      - typescript-best-practices
+      - unslop
+      - why
+  - source: mattpocock/skills
+    skills:
+      - code-review
+      - codebase-design
+      - diagnosing-bugs
+      - domain-modeling
+      - grill-me
+      - grill-with-docs
+      - grilling
+      - handoff
+      - implement
+      - improve-codebase-architecture
+      - prototype
+      - research
+      - setup-matt-pocock-skills
+      - to-questionnaire
+      - to-spec
+      - to-tickets
+      - triage
+      - wayfinder
+      - wizard
+      - writing-for-agents
+  - source: alibaba/open-code-review
+    skills: [open-code-review, open-code-review-delegate]
+  - source: cloudflare/security-audit-skill
+    skills: [security-audit]
+  - source: latent-spaces/brag
+    skills: [brag-slim]
+
 # Bash completions to generate into ~/.local/share/bash-completion/completions/<name>
 # `name` must match the binary being completed (that's what bash-completion looks up).
 thibaut_bash_completions:
