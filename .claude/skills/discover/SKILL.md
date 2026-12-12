@@ -66,7 +66,7 @@ Analyze the installed tools for issues. Use batched parallel WebSearch calls (is
 - **Deprecated:** tool is no longer maintained or archived
 - **Superseded:** a clearly better tool now exists for the same purpose
 - **Redundant:** two installed tools do the same thing (check both brew and uv lists for duplicates)
-- **Suboptimal install:** tool is available via a simpler/faster package manager than currently used
+- **Suboptimal install:** tool is available via a simpler/faster package manager than currently used, e.g. a brew tool whose project publishes its own build on PyPI belongs in uv
 - **Renamed/moved:** tool has changed names or repos
 
 **For each finding, record:**
@@ -79,7 +79,7 @@ Analyze the installed tools for issues. Use batched parallel WebSearch calls (is
 
 **Calibration — the kind of findings you should catch:**
 
-- lychee and typos-cli were installed via both brew AND uv (redundant — kept brew, removed from uv)
+- lychee and typos-cli were installed via both brew AND uv (redundant — kept a single install of each)
 - aoe and herdr were both installed as AI coding agent session managers (redundant — dropped aoe)
 
 These were real issues in past configs, now fixed. Use them as a baseline for the level of analysis expected.
@@ -112,7 +112,7 @@ Search for new tools that fit the user profile but aren't installed. Use batched
 - Are NOT already installed (check against the inventory)
 - Are NOT in the discard log (`discarded.md`) — the user already rejected these
 - Are actively maintained (recent commits, not archived)
-- Match user style: Rust CLIs, modern Python tooling, TUI interfaces, installable via brew/uv/cargo
+- Match user style: Rust CLIs, modern Python tooling, TUI interfaces, installable via uv/brew/cargo
 - Have reasonable maturity (not a weekend project — look for >500 GitHub stars or established reputation)
 - Complement existing tools without significant overlap
 
@@ -191,8 +191,8 @@ Add to the appropriate list in `roles/thibaut/vars/main.yml`:
 
 - **apt:** Add to `thibaut_apt_packages` with a comment describing the tool
 - **deb:** Add to `thibaut_deb_packages` with a `name` and a `url` that always points to the latest `.deb`
-- **brew:** Add to `thibaut_brew_packages` with a comment describing the tool (also for Rust/cargo tools)
-- **uv:** Add to `thibaut_uv_tools` as `- name: toolname # description`
+- **uv:** preferred over brew whenever the project publishes the CLI on PyPI itself (its own CI uploads the wheels, at the same version as brew). Add to `thibaut_uv_tools` as `- name: toolname # description`
+- **brew:** only when there is no such PyPI build. Add to `thibaut_brew_packages` with a comment describing the tool (also for Rust/cargo tools)
 - **official install.sh:** Add to `thibaut_script_installs` with `url`, `sha256: TODO` right below it, `update_cmd` if the tool self-updates, and `tag: llm` if it needs a GPU, then run `just pin-installers` to fill in the hash
 
 Maintain alphabetical order within each section. Match the existing comment style.
@@ -221,6 +221,7 @@ Create the config file at its path relative to `~` under `roles/thibaut/files/ho
 ### Removals (for redundancy fixes)
 
 Remove the tool from the appropriate list in `roles/thibaut/vars/main.yml`.
+The playbook never uninstalls, so also give the user the matching `brew uninstall` or `uv tool uninstall` command.
 
 ### Record discards
 
