@@ -55,6 +55,27 @@
     - script-installs
     - llm
 
+# agy's auto mode needs the terminal sandbox, which needs unprivileged user namespaces.
+# A per-binary profile keeps Ubuntu's userns restriction for everything else, unlike the global sysctl.
+# agy reads its own AppArmor label at startup, so this alone re-enables auto mode.
+- name: Grant agy unprivileged user namespaces with an AppArmor profile
+  ansible.builtin.copy:
+    dest: /etc/apparmor.d/agy
+    content: |
+      abi <abi/4.0>,
+      include <tunables/global>
+
+      profile agy {{ ansible_facts['env'].HOME }}/.local/bin/agy flags=(unconfined) {
+        userns,
+      }
+    mode: "0644"
+    validate: apparmor_parser --skip-kernel-load %s
+  become: true
+  notify: Reload agy AppArmor profile
+  tags:
+    - script-installs
+    - agy
+
 # atuin installer writes a plain `eval "$(atuin init bash)"` to ~/.bashrc.
 # We need to fix it to add one with `--disable-up-arrow`
 - name: Disable the up-arrow binding in atuin's bash init line

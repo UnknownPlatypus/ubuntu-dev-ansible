@@ -106,6 +106,7 @@ thibaut_brew_packages:
   - tlrc # tl;dr pages client (simplified man pages)
   - tokei # Code statistics tool
   - typos-cli # Source code spell checker
+  - wrangler # Cloudflare Workers CLI (workers-sdk), develops and deploys Workers
   - xh # Friendly and fast HTTP client, HTTPie syntax in a single Rust binary
   - zizmor # Static security analysis for GitHub Actions workflows
   - zoxide # A smarter cd command that ranks directories by frecency
@@ -125,6 +126,10 @@ thibaut_script_installs:
     url: https://claude.ai/install.sh
     sha256: 2c5506d110560bf618bbe88f678f2c2a0047c86a9c6585fc84976120b1de0b44
     update_cmd: claude update
+  - name: agy # Google Antigravity CLI, terminal coding agent
+    url: https://antigravity.google/cli/install.sh
+    sha256: 62966c07365423bd4dc209355060744058fb30d60f5323e2d360e39de64e5042
+    update_cmd: agy update
   - name: zed # High-performance, multiplayer code editor
     url: https://zed.dev/install.sh
     sha256: c42e96c9e3da1fae61ac11b0922ad033e8fcac3c34b44303805ad3796081b502

@@ -1,0 +1,5 @@
+---
+- name: Reload agy AppArmor profile
+  ansible.builtin.command: apparmor_parser --replace /etc/apparmor.d/agy
+  become: true
+  changed_when: true
