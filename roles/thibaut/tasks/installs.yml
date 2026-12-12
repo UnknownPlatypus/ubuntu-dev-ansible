@@ -207,6 +207,7 @@
   ansible.builtin.command: bunx skills remove -g -y {{ thibaut_unlisted_skills | join(' ') }}
   vars:
     thibaut_unlisted_skills: "{{ thibaut_tracked_skills | list | difference(thibaut_agent_skills | map(attribute='skills') | flatten) }}"
+  changed_when: true
   when: thibaut_unlisted_skills | length > 0
   tags:
     - skills
@@ -221,6 +222,7 @@
     thibaut_missing_skills: >-
       {{ item.skills | difference(thibaut_tracked_skills | dict2items
       | selectattr('value.source', 'equalto', item.source) | map(attribute='key')) }}
+  changed_when: true
   when: thibaut_missing_skills | length > 0
   loop: "{{ thibaut_agent_skills }}"
   loop_control:
