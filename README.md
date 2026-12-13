@@ -13,6 +13,8 @@ and re-install with less effort.
 
 On a machine with a GPU, add the LLM tools (Unsloth Studio, Strata) with `--tags llm`, or `--tags all,llm` for a full run.
 
+For Guitar Rig (Wine, Native Access and a launcher), use `--tags guitar-rig`, or `--tags all,guitar-rig` for a full run.
+
 ## Debugging
 
 - Playbooks run through the [Mitogen](https://mitogen.networkgenomics.com/ansible_detailed.html) strategy by default. Prefix a run with `ANSIBLE_STRATEGY=linear` to fall back to stock Ansible

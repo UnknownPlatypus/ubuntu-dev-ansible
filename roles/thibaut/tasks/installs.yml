@@ -91,6 +91,13 @@
   tags:
     - jetbrains
 
+# Opt-in like `llm`: unlike the `never` tag, `--tags apt` or `--tags installs` won't pull Wine in.
+- name: Install Guitar Rig's Wine setup
+  ansible.builtin.import_tasks: packages/guitar-rig.yml
+  when: "'guitar-rig' in ansible_run_tags"
+  tags:
+    - guitar-rig
+
 - name: Add Flathub remote
   community.general.flatpak_remote:
     name: flathub

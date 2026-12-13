@@ -1,0 +1,80 @@
+---
+# Guitar Rig is Windows only: ni-wine runs Native Access and NI products under Wine, in ~/.wine-ni.
+# Install Guitar Rig from "Native Access" in GNOME, its launcher is added on the next run.
+- name: Install Wine and ni-wine
+  become: true
+  block:
+    # Ubuntu's wine is too old for ni-wine (needs >= 11) and its wow64 build breaks the Native Access installer.
+    - name: Add WineHQ APT repository
+      ansible.builtin.deb822_repository:
+        name: winehq
+        architectures: "{{ thibaut_architecture }}"
+        uris: "https://dl.winehq.org/wine-builds/{{ ansible_facts['distribution'] | lower }}"
+        signed_by: https://dl.winehq.org/wine-builds/winehq.key
+        suites: ["{{ ansible_facts['distribution_release'] | lower }}"]
+        components: [main]
+
+    - name: Add ni-wine PPA (Native Access under Wine)
+      ansible.builtin.deb822_repository:
+        name: ni-wine
+        architectures: "{{ thibaut_architecture }}"
+        uris: "https://ppa.launchpadcontent.net/selimbucher/ni-wine/{{ ansible_facts['distribution'] | lower }}"
+        signed_by: https://keyserver.ubuntu.com/pks/lookup?op=get&search=0xDD1F1609D6C94C54395A156B053F4E4FBB994005
+        suites: ["{{ ansible_facts['distribution_release'] | lower }}"]
+        components: [main]
+
+    # No cache_valid_time: the apt cache was likely refreshed before these repositories were added.
+    # Upgrades come from the "Upgrade apt packages" task.
+    - name: Install Wine and ni-wine apt packages
+      ansible.builtin.apt:
+        name:
+          - winehq-staging # Wine >= 11.19: stable 11.0 rejects Guitar Rig's WASAPI period (rounding bug), the audio engine never starts
+          - ni-wine # Native Access + NI products under Wine, prefix in ~/.wine-ni
+          - pipewire-jack # JACK API on PipeWire, needed by WineASIO for low latency audio
+          - icoutils # wrestool and icotool, extract Guitar Rig's icon for its launcher
+        update_cache: true
+
+# ni-wine disables winemenubuilder, so Wine adds no menu entry for Guitar Rig.
+# This launcher skips `ni launch`'s fixes (half-made preset database, NTK daemon),
+# open Native Access or run `ni doctor --fix` when Guitar Rig misbehaves.
+- name: Add a Guitar Rig 7 launcher
+  vars:
+    thibaut_guitar_rig_dir: "{{ ansible_facts['env'].HOME }}/.wine-ni/drive_c/Program Files/Native Instruments/Guitar Rig 7"
+    thibaut_guitar_rig_icon: "{{ ansible_facts['env'].HOME }}/.local/share/icons/hicolor/256x256/apps/guitar-rig-7.png"
+  block:
+    - name: Check if Guitar Rig 7 is installed
+      ansible.builtin.stat:
+        path: "{{ thibaut_guitar_rig_dir }}/Guitar Rig 7.exe"
+      register: thibaut_guitar_rig_exe
+
+    - name: Extract Guitar Rig 7's icon
+      ansible.builtin.shell: |
+        set -eu
+        tmp=$(mktemp -d)
+        trap 'rm -rf "$tmp"' EXIT
+        wrestool -x -t 14 -o "$tmp/gr.ico" "{{ thibaut_guitar_rig_dir }}/Guitar Rig 7.exe"
+        icotool -x -o "$tmp" "$tmp/gr.ico"
+        install -D -m 0644 "$tmp"/gr_*_256x256x32.png "{{ thibaut_guitar_rig_icon }}"
+      args:
+        executable: /bin/bash
+        creates: "{{ thibaut_guitar_rig_icon }}"
+      when: thibaut_guitar_rig_exe.stat.exists
+
+    - name: Add Guitar Rig 7 desktop entry
+      ansible.builtin.copy:
+        content: |
+          [Desktop Entry]
+          Type=Application
+          Name=Guitar Rig 7
+          Comment=Native Instruments' guitar amp and effects, under Wine
+          Exec=env WINEPREFIX={{ ansible_facts['env'].HOME }}/.wine-ni WINEDEBUG=-all wine "{{ thibaut_guitar_rig_dir }}/Guitar Rig 7.exe"
+          TryExec=wine
+          Path={{ thibaut_guitar_rig_dir }}
+          Icon=guitar-rig-7
+          Categories=Audio;AudioVideo;
+          StartupNotify=true
+          StartupWMClass=guitar rig 7.exe
+        dest: ~/.local/share/applications/guitar-rig-7.desktop
+        mode: "0644"
+        validate: desktop-file-validate %s
+      when: thibaut_guitar_rig_exe.stat.exists

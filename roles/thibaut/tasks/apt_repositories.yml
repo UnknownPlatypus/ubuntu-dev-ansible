@@ -1,7 +1,10 @@
 ---
+# Also used by guitar-rig.yml, which runs without the apt tag.
 - name: Set thibaut_architecture to amd64 if x86_64
   ansible.builtin.set_fact:
     thibaut_architecture: "{{ 'amd64' if ansible_facts['architecture'] == 'x86_64' else ansible_facts['architecture'] }}"
+  tags:
+    - always
 
 - name: Add google APT repository
   ansible.builtin.deb822_repository:
@@ -98,25 +101,6 @@
     uris: https://gitlab-ci-local-ppa.firecow.dk/
     signed_by: https://gitlab-ci-local-ppa.firecow.dk/pubkey.gpg
     suites: ["./"]
-
-# Ubuntu's wine is too old for ni-wine (needs >= 11) and its wow64 build breaks the Native Access installer.
-- name: Add WineHQ APT repository
-  ansible.builtin.deb822_repository:
-    name: winehq
-    architectures: "{{ thibaut_architecture }}"
-    uris: "https://dl.winehq.org/wine-builds/{{ ansible_facts['distribution'] | lower }}"
-    signed_by: https://dl.winehq.org/wine-builds/winehq.key
-    suites: ["{{ ansible_facts['distribution_release'] | lower }}"]
-    components: [main]
-
-- name: Add ni-wine PPA (Native Access under Wine)
-  ansible.builtin.deb822_repository:
-    name: ni-wine
-    architectures: "{{ thibaut_architecture }}"
-    uris: "https://ppa.launchpadcontent.net/selimbucher/ni-wine/{{ ansible_facts['distribution'] | lower }}"
-    signed_by: https://keyserver.ubuntu.com/pks/lookup?op=get&search=0xDD1F1609D6C94C54395A156B053F4E4FBB994005
-    suites: ["{{ ansible_facts['distribution_release'] | lower }}"]
-    components: [main]
 
 - name: Remove apt sources disabled by release upgrades
   ansible.builtin.file:
