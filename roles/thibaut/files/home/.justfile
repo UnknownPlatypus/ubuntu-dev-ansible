@@ -23,5 +23,6 @@ gc:
     brew cleanup
     docker image prune --force
     docker builder prune --force
+    docker buildx prune --force --filter until=168h
     flatpak uninstall --unused --assumeyes
     sudo apt-get autoclean
