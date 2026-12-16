@@ -175,6 +175,7 @@ thibaut_uv_tools:
   - name: django-language-server # Language server for Django (djls)
   - name: django-upgrade # Automatically upgrade your Django project code (UnknownPlatypus fork, poc/additional-fixers branch)
     source: git+https://github.com/UnknownPlatypus/django-upgrade@poc/additional-fixers
+  - name: django-upgrade-report # Lists which dependencies block a Django upgrade, and in which order to upgrade them
   - name: djangofmt # A fast, HTML aware, Django template formatter, written in Rust.
   - name: dolphie # Your single pane of glass for real-time analytics into MySQL/MariaDB & ProxySQL
   - name: gh-profiler # Examine a GitHub user's profile, to help quickly decide how much to invest in their contributions
@@ -216,6 +217,7 @@ thibaut_uv_tools:
   - name: twine # Uploads distributions to PyPI
   - name: ty # An extremely fast Python type checker and language server (Astral)
   - name: typos # Source code spell checker
+  - name: uv-readiness # Lists which locked dependencies of a uv project block a Python upgrade
   - name: watchfiles # Runs a command when files change, Rust-backed watcher
   - name: yt-dlp[default] # Fork of youtube-dl with additional features and fixes
   - name: zizmor # Static security analysis for GitHub Actions workflows
