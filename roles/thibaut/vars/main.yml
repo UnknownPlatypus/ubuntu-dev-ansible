@@ -161,6 +161,7 @@ thibaut_script_installs:
     update_cmd: strata update --yes
     tag: llm
 
+# An optional `tag` makes a tool opt-in, like in `thibaut_script_installs`.
 thibaut_uv_tools:
   - name: all-repos # Clone all your repositories and apply sweeping changes
   - name: ast-grep-cli # Structural code search, lint and rewrite based on syntax trees
@@ -193,6 +194,7 @@ thibaut_uv_tools:
   - name: mypy-upgrade # Silences mypy errors with `type: ignore` comments
   - name: norwegianblue # Python interface to endoflife.date to show end-of-life dates for a number of products.
   - name: open-webui # Self-hosted web UI to chat with local LLMs
+    tag: llm
   - name: posting # The modern API client that lives in your terminal.
   - name: pre-commit # Framework for managing and maintaining multi-language pre-commit hooks
     with:

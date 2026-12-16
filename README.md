@@ -11,7 +11,7 @@ and re-install with less effort.
 4. `ansible-galaxy role install markosamuli.linuxbrew`
 5. `ansible-playbook --ask-become-pass playbook.yml`
 
-On a machine with a GPU, add the LLM tools (Unsloth Studio, Strata) with `--tags llm`, or `--tags all,llm` for a full run.
+On a machine with a GPU, add the LLM tools (Unsloth Studio, Strata, Open WebUI) with `--tags llm`, or `--tags all,llm` for a full run.
 
 For Guitar Rig (Wine, Native Access and a launcher), use `--tags guitar-rig`, or `--tags all,guitar-rig` for a full run.
 

@@ -177,10 +177,12 @@
     {% for w in item.with %}--with {{ w }}{% endfor %}
     {% endif %}
   loop: "{{ thibaut_uv_tools }}"
+  when: item.tag is not defined or item.tag in ansible_run_tags
   register: thibaut_uv_tool_install
   changed_when: thibaut_uv_tool_install.stderr is search('^ [+-] ', multiline=True)
   tags:
     - uv
+    - llm
 
 # Also upgrades the `with` packages.
 - name: Uv upgrade tools
