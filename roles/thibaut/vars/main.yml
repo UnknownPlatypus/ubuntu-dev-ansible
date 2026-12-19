@@ -345,6 +345,8 @@ thibaut_bash_completions:
     command: docker completion bash
   - name: djangofmt
     command: djangofmt completions bash
+  - name: deno
+    command: deno completions bash
 
 # Dock pins, enforced on every run. Globs match JetBrains Toolbox launchers, which embed a per-install id.
 thibaut_dock_favorites:
