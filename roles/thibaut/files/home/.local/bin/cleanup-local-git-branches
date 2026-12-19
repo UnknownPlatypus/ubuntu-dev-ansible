@@ -13,7 +13,6 @@ import dataclasses
 import json
 import pathlib
 import subprocess
-import webbrowser
 
 from rich.console import Console
 from rich.prompt import Confirm
@@ -203,7 +202,15 @@ def delete_local_branch(ref: Ref, merged: Merged, worktree: str | None) -> None:
         return
     url = merged.prs.get(ref.name)
     if url and Confirm.ask("  See PR on GitHub?", default=True):
-        webbrowser.open(url)
+        # `webbrowser.open` leaves xdg-open attached to stdio,
+        # so browser warnings leak onto the next prompt.
+        subprocess.Popen(
+            ["xdg-open", url],
+            stdin=subprocess.DEVNULL,
+            stdout=subprocess.DEVNULL,
+            stderr=subprocess.DEVNULL,
+            start_new_session=True,
+        )
     if Confirm.ask("  Force delete?", default=False):
         subprocess.run(["git", "branch", "-D", ref.name], check=False)
 
